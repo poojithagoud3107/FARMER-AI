@@ -5,75 +5,146 @@ import streamlit as st
 # =========================
 st.set_page_config(page_title="FARMER AI 🚜", layout="centered")
 
-st.title("🚜 FARMER AI - Crop Disease Support System")
-st.write("Select a crop disease and get Telugu advice + insurance schemes")
+st.title("🚜 ఫార్మర్ AI - పంట వ్యాధి సహాయక వ్యవస్థ")
+st.write("పంట వ్యాధిని ఎంచుకుని తెలుగు సలహాలు మరియు బీమా వివరాలు పొందండి")
 
 # =========================
-# DISEASE DATA (STATIC)
+# DISEASE DATA (ADVANCED TELUGU ADVICE)
 # =========================
 disease_info = {
-    "Healthy": "మీ పంట ఆరోగ్యంగా ఉంది. సాధారణ నీటిపారుదల కొనసాగించండి.",
-    "Leaf Blight": "ఆకు కాల్చు వ్యాధి ఉంది. ప్రభావిత ఆకులను తొలగించి ఫంగిసైడ్ వాడండి.",
-    "Rust Disease": "రస్ట్ వ్యాధి ఉంది. సరైన స్ప్రే మందులు ఉపయోగించండి.",
-    "Powdery Mildew": "పొడి మచ్చ వ్యాధి ఉంది. సల్ఫర్ ఆధారిత మందులు వాడండి.",
-    "Bacterial Spot": "బ్యాక్టీరియా మచ్చలు ఉన్నాయి. కాపర్ ఫంగిసైడ్ వాడండి."
+    "ఆరోగ్యంగా ఉంది": [
+        "మీ పంట ఆరోగ్యంగా ఉంది 👍",
+        "ప్రతి 10 రోజులకు ఒకసారి ఆకులను పరిశీలించండి.",
+        "ఉదయం నీటిపారుదల చేయడం మంచిది.",
+        "మట్టిలో సేంద్రియ పదార్థాలు పెంచండి.",
+        "పంట మార్పిడి పాటించండి.",
+        "జీవామృతం వాడితే దిగుబడి పెరుగుతుంది 🌱"
+    ],
+    "ఆకు కాల్చు వ్యాధి": [
+        "ప్రభావిత ఆకులను వెంటనే తొలగించండి.",
+        "ఫంగిసైడ్ స్ప్రే వాడండి.",
+        "సాయంత్రం స్ప్రే చేయడం ఎక్కువ ప్రయోజనం ఇస్తుంది.",
+        "నత్రజని ఎరువులు తగ్గించండి.",
+        "నీటి చిమ్మరింపులు తగ్గించండి.",
+        "Trichoderma వంటి బయో కంట్రోల్ వాడండి 🌿"
+    ],
+    "రస్ట్ వ్యాధి": [
+        "ప్రభావిత భాగాలను తొలగించండి.",
+        "పంటలో గాలి ప్రసరణ పెంచండి.",
+        "తేమ ఎక్కువగా ఉండకుండా చూడండి.",
+        "కలుపు మొక్కలు తొలగించండి.",
+        "Sulfur స్ప్రే ఉపయోగించండి.",
+        "resistant విత్తనాలు వాడండి 🌾"
+    ],
+    "పొడి మచ్చ వ్యాధి": [
+        "సల్ఫర్ మందులు వాడండి.",
+        "పాలు + నీరు స్ప్రే చేయవచ్చు.",
+        "Neem oil ఉపయోగించండి.",
+        "ఆకులపై తేమ తగ్గించండి.",
+        "సూర్యరశ్మి పడేలా చూడండి.",
+        "spacing పెంచండి 🌿"
+    ],
+    "బ్యాక్టీరియా మచ్చలు": [
+        "కాపర్ ఫంగిసైడ్ వాడండి.",
+        "ఆకులను తొలగించండి.",
+        "పరికరాలను శుభ్రపరచండి.",
+        "విత్తనాలు చికిత్స చేయండి.",
+        "వర్షం తర్వాత స్ప్రే చేయండి.",
+        "పంటను తాకడం తగ్గించండి ⚡"
+    ]
 }
 
 # =========================
-# INSURANCE SCHEMES + LINKS
+# INSURANCE SCHEMES
 # =========================
-insurance_schemes = [
-    {
-        "name": "PMFBY - Pradhan Mantri Fasal Bima Yojana",
-        "desc": "Government crop insurance scheme for all farmers",
-        "link": "https://pmfby.gov.in"
-    },
-    {
-        "name": "Crop Insurance Scheme (PMFBY Info)",
-        "desc": "Detailed scheme explanation and benefits",
-        "link": "https://www.ibef.org/government-schemes/fasal-bima-yojana"
-    },
-    {
-        "name": "Agricultural Insurance Info Portal",
-        "desc": "Crop insurance rules, eligibility & claims",
-        "link": "https://pmfme.org/pmfby-scheme/"
-    },
-    {
-        "name": "Government Agriculture Portal",
-        "desc": "Official agriculture & insurance support system",
-        "link": "https://agricoop.nic.in"
-    }
-]
+insurance_schemes = {
+    "ఆరోగ్యంగా ఉంది": [
+        {"name": "పంట బీమా పథకం (PMFBY)", "desc": "సాధారణ పంట రక్షణ బీమా", "link": "https://pmfby.gov.in"}
+    ],
+    "ఆకు కాల్చు వ్యాధి": [
+        {"name": "PMFBY", "desc": "ఫంగల్ వ్యాధులకు రక్షణ", "link": "https://pmfby.gov.in"}
+    ],
+    "రస్ట్ వ్యాధి": [
+        {"name": "పంట బీమా పథకం", "desc": "సీజనల్ వ్యాధులకు రక్షణ", "link": "https://www.ibef.org/government-schemes/fasal-bima-yojana"}
+    ],
+    "పొడి మచ్చ వ్యాధి": [
+        {"name": "PMFBY", "desc": "ఫంగల్ ఇన్ఫెక్షన్ సహాయం", "link": "https://pmfby.gov.in"}
+    ],
+    "బ్యాక్టీరియా మచ్చలు": [
+        {"name": "వ్యవసాయ పోర్టల్", "desc": "ప్రభుత్వ సహాయం", "link": "https://agricoop.nic.in"}
+    ]
+}
+
+# =========================
+# EMERGENCY ACTIONS
+# =========================
+emergency_actions = {
+    "ఆరోగ్యంగా ఉంది": [
+        "పంటను పరిశీలిస్తూ ఉండండి.",
+        "ఏ మార్పు కనిపించిన వెంటనే చర్యలు తీసుకోండి."
+    ],
+    "ఆకు కాల్చు వ్యాధి": [
+        "చాలా ఆకులు దెబ్బతిన్నట్లయితే వెంటనే కత్తిరించండి.",
+        "తీవ్రంగా ఫంగిసైడ్ స్ప్రే చేయండి.",
+        "వ్యాధి భాగాలను బయట పడేయండి.",
+        "నీరు నిల్వ ఉండకుండా చూడండి."
+    ],
+    "రస్ట్ వ్యాధి": [
+        "ప్రభావిత ప్రాంతాన్ని వేరు చేయండి.",
+        "తీవ్ర స్ప్రే చేయండి.",
+        "కలుపు తొలగించండి.",
+        "వ్యాప్తి ఆపండి."
+    ],
+    "పొడి మచ్చ వ్యాధి": [
+        "దెబ్బతిన్న ఆకులను తొలగించండి.",
+        "సల్ఫర్ లేదా neem oil వాడండి.",
+        "గాలి ప్రవాహం పెంచండి.",
+        "తేమ తగ్గించండి."
+    ],
+    "బ్యాక్టీరియా మచ్చలు": [
+        "ఆకులను వెంటనే తొలగించండి.",
+        "కాపర్ స్ప్రే చేయండి.",
+        "పరికరాలను శుభ్రపరచండి.",
+        "పంటను తాకడం తగ్గించండి."
+    ]
+}
 
 # =========================
 # USER INPUT
 # =========================
 disease = st.selectbox(
-    "🌾 Select Crop Disease / Condition",
+    "🌾 పంట పరిస్థితి ఎంచుకోండి",
     list(disease_info.keys())
 )
 
 # =========================
-# OUTPUT SECTION
+# OUTPUT
 # =========================
 if disease:
-    st.subheader("🌱 Selected Condition")
+    st.subheader("🌱 ఎంచుకున్న పరిస్థితి")
     st.success(disease)
 
-    st.subheader("🗣 Telugu Advice")
-    st.info(disease_info[disease])
+    st.subheader("🧠 రైతు కోసం సలహాలు")
 
-    st.subheader("🛡 Insurance Schemes for Farmers")
+    for i, advice in enumerate(disease_info[disease], start=1):
+        st.write(f"{i}. {advice}")
 
-    for scheme in insurance_schemes:
-        st.markdown(f"""
-        **{scheme['name']}**  
-        {scheme['desc']}  
-        🔗 [Apply / Learn More]({scheme['link']})
-        """)
+    st.subheader("🛡 బీమా పథకాలు")
+
+    for i, scheme in enumerate(insurance_schemes[disease]):
+        st.markdown(f"**{scheme['name']}**")
+        st.write(scheme['desc'])
+
+        if st.button(f"అప్లై చేయండి", key=f"{disease}_{i}"):
+            st.markdown(f"🔗 [ఇక్కడ క్లిక్ చేయండి]({scheme['link']})")
+
+    st.subheader("🚨 అత్యవసర చర్యలు")
+
+    for i, action in enumerate(emergency_actions[disease], start=1):
+        st.write(f"{i}. {action}")
 
 # =========================
 # FOOTER
 # =========================
 st.markdown("---")
-st.caption("FARMER AI 🚜 | Streamlit Version (No TensorFlow / No ML)")
+st.caption("🚜 ఫార్మర్ AI | రైతులకు స్మార్ట్ సహాయం 🌾")
